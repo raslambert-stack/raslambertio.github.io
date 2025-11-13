@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Assignment 4 - Simple Payroll</title>
+  <link href="css/styles.css" rel="stylesheet" />
+  <style>
+    body { font-family: Arial, sans-serif; padding:2rem; }
+    .card { max-width:900px; margin:0 auto; padding:1rem; border:1px solid #ddd; border-radius:6px; }
+    label, input { margin:0.25rem 0; }
+    .form-row { display:flex; gap:0.5rem; align-items:center; }
+    .form-row > * { flex:1; }
+    table { width:100%; border-collapse:collapse; margin-top:1rem; }
+    th, td { border:1px solid #ccc; padding:6px; text-align:left; }
+    .actions { margin-top:0.5rem; }
+    .back { margin-top:1rem; display:block; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Assignment 4 — Simple Payroll</h2>
+
+    <div id="entryForm">
+      <div class="form-row">
+        <input id="empName" type="text" placeholder="Employee Name" />
+        <input id="daysWorked" type="number" min="0" step="1" placeholder="Days Worked" />
+        <input id="dailyRate" type="number" min="0" step="0.01" placeholder="Daily Rate" />
+        <input id="deduction" type="number" min="0" step="0.01" placeholder="Deduction Amount" />
+      </div>
+      <div class="actions">
+        <button id="addBtn" class="btn btn-primary">Add Employee</button>
+        <button id="deleteBtn" class="btn btn-danger">Delete (by Line No.)</button>
+      </div>
+    </div>
+
+    <table id="payTable">
+      <thead>
+        <tr>
+          <th>No.</th>
+          <th>Employee Name</th>
+          <th>Days Worked</th>
+          <th>Daily Rate (₱)</th>
+          <th>Gross Pay (₱)</th>
+          <th>Deduction (₱)</th>
+          <th>Net Pay (₱)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- rows inserted here -->
+      </tbody>
+    </table>
+
+    <button id="backBtn" class="btn btn-secondary back">Return to main page</button>
+  </div>
+
+  <script>
+    // store employees as array of objects
+    let employees = [];
+
+    // render table - named because it's reused
+    function renderTable() {
+      const tbody = document.querySelector('#payTable tbody');
+      tbody.innerHTML = '';
+      employees.forEach((emp, idx) => {
+        const tr = document.createElement('tr');
+        const gross = (emp.daysWorked * emp.dailyRate);
+        const net = gross - emp.deduction;
+        tr.innerHTML = `
+          <td>${idx + 1}</td>
+          <td>${emp.name}</td>
+          <td>${emp.daysWorked}</td>
+          <td>${emp.dailyRate.toFixed(2)}</td>
+          <td>${gross.toFixed(2)}</td>
+          <td>${emp.deduction.toFixed(2)}</td>
+          <td>${net.toFixed(2)}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // add button (anonymous listener)
+    document.getElementById('addBtn').addEventListener('click', function () {
+      const name = document.getElementById('empName').value.trim();
+      const days = parseInt(document.getElementById('daysWorked').value, 10);
+      const rate = parseFloat(document.getElementById('dailyRate').value);
+      const ded = parseFloat(document.getElementById('deduction').value);
+
+      if (!name) {
+        alert('Please enter employee name.');
+        return;
+      }
+      if (isNaN(days) || days < 0) {
+        alert('Please enter a valid Days Worked (>= 0).');
+        return;
+      }
+      if (isNaN(rate) || rate < 0) {
+        alert('Please enter a valid Daily Rate (>= 0).');
+        return;
+      }
+      if (isNaN(ded) || ded < 0) {
+        alert('Please enter a valid Deduction Amount (>= 0).');
+        return;
+      }
+
+      // push to array and re-render
+      employees.push({
+        name: name,
+        daysWorked: days,
+        dailyRate: rate,
+        deduction: ded
+      });
+
+      // clear inputs
+      document.getElementById('empName').value = '';
+      document.getElementById('daysWorked').value = '';
+      document.getElementById('dailyRate').value = '';
+      document.getElementById('deduction').value = '';
+
+      renderTable();
+    });
+
+    // delete button — prompt for line number (anonymous handler)
+    document.getElementById('deleteBtn').addEventListener('click', function () {
+      if (employees.length === 0) {
+        alert('Payroll list is empty.');
+        return;
+      }
+      const raw = prompt('Enter the line number (No.) to delete:');
+      if (raw === null) return; // user cancelled
+      const num = parseInt(raw, 10);
+      if (isNaN(num) || num < 1 || num > employees.length) {
+        alert('Invalid line number.');
+        return;
+      }
+      // remove (index = num - 1)
+      employees.splice(num - 1, 1);
+      renderTable();
+    });
+
+    // back button
+    document.getElementById('backBtn').addEventListener('click', function () {
+      location.href = 'index.html';
+    });
+
+    // initial render (empty)
+    renderTable();
+  </script>
+</body>
+</html>

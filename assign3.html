@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Assignment 3 - Loops</title>
+  <link href="css/styles.css" rel="stylesheet" />
+  <style>
+    body { font-family: Arial, sans-serif; padding:2rem; }
+    .card { max-width:520px; margin:0 auto; padding:1rem; border:1px solid #ddd; border-radius:6px; }
+    label, input { display:block; width:100%; margin-bottom:.5rem; }
+    .results { margin-top:1rem; }
+    .back { margin-top:1rem; display:block; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Assignment 3 — Factorial, Sum, Average</h2>
+
+    <label for="nval">Enter integer n (>= 0)</label>
+    <input id="nval" type="number" min="0" step="1" placeholder="Enter n" />
+
+    <button id="computeBtn" class="btn btn-primary">Compute</button>
+
+    <div id="results" class="results">
+      <div id="fact">Factorial (n!): —</div>
+      <div id="sum">Sum (1..n): —</div>
+      <div id="avg">Average (1..n): —</div>
+    </div>
+
+    <button id="backBtn" class="btn btn-secondary back">Return to main page</button>
+  </div>
+
+  <script>
+    // single-use anonymous function for compute click
+    document.getElementById('computeBtn').addEventListener('click', function () {
+      const raw = document.getElementById('nval').value;
+      let n = parseInt(raw, 10);
+      const factEl = document.getElementById('fact');
+      const sumEl = document.getElementById('sum');
+      const avgEl = document.getElementById('avg');
+
+      if (isNaN(n) || n < 0) {
+        factEl.textContent = 'Factorial (n!): enter a non-negative integer';
+        sumEl.textContent = 'Sum (1..n): —';
+        avgEl.textContent = 'Average (1..n): —';
+        return;
+      }
+
+      // 1) Factorial using a while loop
+      let factorial = 1;
+      let i = n;
+      // factorial of 0 is 1 by convention
+      while (i > 1) {
+        factorial = factorial * i;
+        i--;
+      }
+      factEl.textContent = `Factorial (n!): ${n}! = ${factorial}`;
+
+      // 2) Sum of first n numbers using do...while (Sum 1..n)
+      // handle n = 0 specially (sum = 0)
+      let sum = 0;
+      if (n === 0) {
+        sum = 0;
+      } else {
+        let j = 1;
+        do {
+          sum += j;
+          j++;
+        } while (j <= n);
+      }
+      sumEl.textContent = `Sum (1..n): ${sum}`;
+
+      // 3) Average using a for loop
+      let avg = 0;
+      if (n === 0) {
+        avgEl.textContent = 'Average (1..n): undefined (n = 0)';
+      } else {
+        let total = 0;
+        for (let k = 1; k <= n; k++) {
+          total += k;
+        }
+        avg = total / n;
+        avgEl.textContent = `Average (1..n): ${avg.toFixed(4)}`;
+      }
+    });
+
+    // anonymous back button
+    document.getElementById('backBtn').addEventListener('click', function () {
+      location.href = 'index.html';
+    });
+  </script>
+</body>
+</html>
