@@ -32,7 +32,6 @@
   </div>
 
   <script>
-    // single-use anonymous function for compute click
     document.getElementById('computeBtn').addEventListener('click', function () {
       const raw = document.getElementById('nval').value;
       let n = parseInt(raw, 10);
@@ -47,18 +46,14 @@
         return;
       }
 
-      // 1) Factorial using a while loop
       let factorial = 1;
       let i = n;
-      // factorial of 0 is 1 by convention
       while (i > 1) {
         factorial = factorial * i;
         i--;
       }
       factEl.textContent = `Factorial (n!): ${n}! = ${factorial}`;
 
-      // 2) Sum of first n numbers using do...while (Sum 1..n)
-      // handle n = 0 specially (sum = 0)
       let sum = 0;
       if (n === 0) {
         sum = 0;
@@ -71,7 +66,6 @@
       }
       sumEl.textContent = `Sum (1..n): ${sum}`;
 
-      // 3) Average using a for loop
       let avg = 0;
       if (n === 0) {
         avgEl.textContent = 'Average (1..n): undefined (n = 0)';
@@ -85,7 +79,6 @@
       }
     });
 
-    // anonymous back button
     document.getElementById('backBtn').addEventListener('click', function () {
       location.href = 'index.html';
     });

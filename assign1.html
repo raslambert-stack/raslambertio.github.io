@@ -37,7 +37,6 @@
   </div>
 
   <script>
-    // anonymous handler used only once (per instructions)
     document.getElementById('convertBtn').addEventListener('click', function () {
       const raw = document.getElementById('value').value;
       const conv = document.getElementById('conversion').value;
@@ -51,19 +50,15 @@
 
       let resText = '';
       if (conv === 'f-to-c') {
-        // Fahrenheit to Celsius: (F − 32) × 5/9
         const c = (val - 32) * 5 / 9;
         resText = `${val} °F = ${c.toFixed(4)} °C`;
       } else if (conv === 'c-to-f') {
-        // Celsius to Fahrenheit: (C × 9/5) + 32
         const f = (val * 9 / 5) + 32;
         resText = `${val} °C = ${f.toFixed(4)} °F`;
       } else if (conv === 'm-to-ft') {
-        // 1 meter = 3.28084 feet
         const ft = val * 3.28084;
         resText = `${val} m = ${ft.toFixed(4)} ft`;
       } else if (conv === 'ft-to-m') {
-        // 1 foot = 0.3048 meters
         const m = val * 0.3048;
         resText = `${val} ft = ${m.toFixed(4)} m`;
       } else {
@@ -73,7 +68,6 @@
       outEl.textContent = 'Result: ' + resText;
     });
 
-    // single-use anonymous function for back button
     document.getElementById('backBtn').addEventListener('click', function () {
       location.href = 'index.html';
     });

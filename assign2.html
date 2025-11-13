@@ -28,44 +28,34 @@
   </div>
 
   <script>
-    // helper: compute tax from taxable income. Named because used from handler
     function computeIncomeTax(taxable) {
-      // taxable assumed >= 0
-      // brackets per the table provided
       if (taxable <= 250000) {
         return { tax: 0, bracket: '0% up to 250,000' };
       }
       if (taxable <= 400000) {
-        // 20% of excess over 250,000
         const excess = taxable - 250000;
         const tax = excess * 0.20;
         return { tax, bracket: '20% over 250,000 up to 400,000' };
       }
       if (taxable <= 800000) {
-        // P30,000 + 25% of excess over P400,000
         const excess = taxable - 400000;
         const tax = 30000 + (excess * 0.25);
         return { tax, bracket: '30,000 + 25% over 400,000 up to 800,000' };
       }
       if (taxable <= 2000000) {
-        // P130,000 + 30% of excess over P800,000
         const excess = taxable - 800000;
         const tax = 130000 + (excess * 0.30);
         return { tax, bracket: '130,000 + 30% over 800,000 up to 2,000,000' };
       }
       if (taxable <= 8000000) {
-        // P490,000 + 32% of excess over P2,000,000
         const excess = taxable - 2000000;
         const tax = 490000 + (excess * 0.32);
         return { tax, bracket: '490,000 + 32% over 2,000,000 up to 8,000,000' };
       }
-      // taxable > 8,000,000
       const excess = taxable - 8000000;
       const tax = 2410000 + (excess * 0.35);
       return { tax, bracket: '2,410,000 + 35% over 8,000,000' };
     }
-
-    // single-use anonymous listener
     document.getElementById('computeBtn').addEventListener('click', function () {
       const raw = document.getElementById('taxable').value;
       const taxable = parseFloat(raw);
@@ -80,7 +70,6 @@
       out.textContent = `Income Tax: ₱${tax.toFixed(2)}  (${bracket})`;
     });
 
-    // anonymous back button handler
     document.getElementById('backBtn').addEventListener('click', function () {
       location.href = 'index.html';
     });

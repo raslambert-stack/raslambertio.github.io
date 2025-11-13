@@ -47,7 +47,7 @@
         </tr>
       </thead>
       <tbody>
-        <!-- rows inserted here -->
+
       </tbody>
     </table>
 
@@ -55,10 +55,8 @@
   </div>
 
   <script>
-    // store employees as array of objects
     let employees = [];
 
-    // render table - named because it's reused
     function renderTable() {
       const tbody = document.querySelector('#payTable tbody');
       tbody.innerHTML = '';
@@ -79,7 +77,6 @@
       });
     }
 
-    // add button (anonymous listener)
     document.getElementById('addBtn').addEventListener('click', function () {
       const name = document.getElementById('empName').value.trim();
       const days = parseInt(document.getElementById('daysWorked').value, 10);
@@ -103,7 +100,6 @@
         return;
       }
 
-      // push to array and re-render
       employees.push({
         name: name,
         daysWorked: days,
@@ -111,7 +107,6 @@
         deduction: ded
       });
 
-      // clear inputs
       document.getElementById('empName').value = '';
       document.getElementById('daysWorked').value = '';
       document.getElementById('dailyRate').value = '';
@@ -120,7 +115,6 @@
       renderTable();
     });
 
-    // delete button — prompt for line number (anonymous handler)
     document.getElementById('deleteBtn').addEventListener('click', function () {
       if (employees.length === 0) {
         alert('Payroll list is empty.');
@@ -133,17 +127,14 @@
         alert('Invalid line number.');
         return;
       }
-      // remove (index = num - 1)
       employees.splice(num - 1, 1);
       renderTable();
     });
 
-    // back button
     document.getElementById('backBtn').addEventListener('click', function () {
       location.href = 'index.html';
     });
 
-    // initial render (empty)
     renderTable();
   </script>
 </body>
